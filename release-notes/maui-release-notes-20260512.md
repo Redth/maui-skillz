@@ -1,7 +1,7 @@
 # .NET MAUI Workload Release Notes - May 12, 2026
 
 > **Date:** May 12, 2026  
-> **Source:** NuGet feeds queried at generation time (`dotnet-workloads`, `dotnet11`, `dotnet-public`, and `darc-pub-dotnet-macios-f1daf411` Azure DevOps feeds; package links target NuGet.org)
+> **Source:** NuGet.org
 
 This document provides version information for .NET MAUI and related platform workloads for this release.
 
@@ -15,22 +15,12 @@ This document provides version information for .NET MAUI and related platform wo
 
 **Workload Set:** [Microsoft.NET.Workloads.11.0.100-preview.4 @ 11.0.100-preview.4.26254.1](https://www.nuget.org/packages/Microsoft.NET.Workloads.11.0.100-preview.4/11.100.0-preview.4.26254.1)
 
-The Preview 4 workload set and the individual Preview 4 manifest versions below were discovered from the public `dotnet-workloads`, `dotnet11`, and `darc-pub-dotnet-macios-f1daf411` Azure DevOps feeds ahead of NuGet.org publication. Package links remain pointed at NuGet.org so they resolve once the packages are published publicly.
-
 ## Installation
 
 ```bash
-dotnet workload update --version 11.0.100-preview.4.26254.1 \
-  --source https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet-workloads/nuget/v3/index.json \
-  --source https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet11/nuget/v3/index.json \
-  --source https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet-public/nuget/v3/index.json \
-  --source https://pkgs.dev.azure.com/dnceng/public/_packaging/darc-pub-dotnet-macios-f1daf411/nuget/v3/index.json
+dotnet workload update --version 11.0.100-preview.4.26254.1
 # Or install specific workloads
-dotnet workload install maui ios maccatalyst android --version 11.0.100-preview.4.26254.1 \
-  --source https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet-workloads/nuget/v3/index.json \
-  --source https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet11/nuget/v3/index.json \
-  --source https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet-public/nuget/v3/index.json \
-  --source https://pkgs.dev.azure.com/dnceng/public/_packaging/darc-pub-dotnet-macios-f1daf411/nuget/v3/index.json
+dotnet workload install maui ios maccatalyst android --version 11.0.100-preview.4.26254.1
 ```
 
 ### Recommended Tools:
