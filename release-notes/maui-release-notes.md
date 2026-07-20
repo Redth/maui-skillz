@@ -1,12 +1,35 @@
 # .NET MAUI Workload Release Notes
 
-> **Last Updated:** May 12, 2026
+> **Last Updated:** June 10, 2026
 
 This page lists all .NET MAUI workload release notes. Each entry links to detailed release notes with full dependency information and installation instructions.
 
 ---
 
 ## Releases
+
+### June 10, 2026
+
+📄 [Full Release Notes](maui-release-notes-20260610.md)
+
+#### .NET 11 (Preview 5)
+
+**Workload Set:** `11.100.0-preview.5.26309.3` (CLI: `11.0.100-preview.5.26309.3`)
+
+| Workload | Version | Requirements |
+|----------|---------|--------------|
+| MAUI | 11.0.0-preview.5.26304.4 | |
+| iOS | 26.5.11546-net11-p5 | Xcode ≥ 26.5 |
+| Mac Catalyst | 26.5.11546-net11-p5 | Xcode ≥ 26.5 |
+| tvOS | 26.5.11546-net11-p5 | Xcode ≥ 26.5 |
+| macOS | 26.5.11546-net11-p5 | Xcode ≥ 26.5 |
+| Android | 36.99.0-preview.5.308 | API 36, JDK 21 |
+
+| MAUI NuGet Packages | Implicit | Latest |
+|---------------------|----------|--------|
+| Microsoft.Maui.Controls | 11.0.0-preview.5.26304.4 | 11.0.0-preview.5.26304.4 |
+
+---
 
 ### May 12, 2026
 
