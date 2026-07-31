@@ -6,12 +6,14 @@ A collection of GitHub Copilot custom skills and reference documentation for .NE
 
 - [Overview](#overview)
 - [Skills](#skills)
-  - [MAUI Workload Discovery](#maui-workload-discovery)
+  - [MAUI Workload Discovery](#dotnet-workload-info)
   - [MAUI Release Notes](#maui-release-notes)
   - [iOS Slim Bindings](#ios-slim-bindings)
   - [Android Slim Bindings](#android-slim-bindings)
+  - [MAUI Preview Helper](#maui-preview-helper)
 - [Documentation](#documentation)
 - [Getting Started](#getting-started)
+- [Feedback](#feedback)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -32,7 +34,7 @@ Copilot Skills are structured prompts and workflows that extend GitHub Copilot's
 
 ### MAUI Workload Discovery
 
-> **Location:** [`.claude/skills/maui-workload-discovery/SKILL.md`](.claude/skills/maui-workload-discovery/SKILL.md)
+> **Location:** [`.agents/skills/dotnet-workload-info/SKILL.md`](.agents/skills/dotnet-workload-info/SKILL.md)
 
 Discovers .NET SDK versions, workload sets, manifest versions, and workload dependencies for MAUI development environments.
 
@@ -53,7 +55,7 @@ Discovers .NET SDK versions, workload sets, manifest versions, and workload depe
 
 ### MAUI Release Notes
 
-> **Location:** [`.claude/skills/maui-release-notes/SKILL.md`](.claude/skills/maui-release-notes/SKILL.md)
+> **Location:** [`.agents/skills/maui-release-notes/SKILL.md`](.agents/skills/maui-release-notes/SKILL.md)
 
 Generates and maintains formatted release notes documentation for .NET MAUI workload releases.
 
@@ -75,7 +77,7 @@ release-notes/
 
 ### iOS Slim Bindings
 
-> **Location:** [`.claude/skills/ios-slim-bindings/SKILL.md`](.claude/skills/ios-slim-bindings/SKILL.md)
+> **Location:** [`.agents/skills/ios-slim-bindings/SKILL.md`](.agents/skills/ios-slim-bindings/SKILL.md)
 
 Creates and updates slim/native platform interop bindings for iOS using the Native Library Interop (NLI) approach. Guides through Swift/Objective-C wrapper creation, Xcode project configuration, API definition generation, and integration into .NET MAUI apps.
 
@@ -99,7 +101,7 @@ Creates and updates slim/native platform interop bindings for iOS using the Nati
 
 ### Android Slim Bindings
 
-> **Location:** [`.claude/skills/android-slim-bindings/SKILL.md`](.claude/skills/android-slim-bindings/SKILL.md)
+> **Location:** [`.agents/skills/android-slim-bindings/SKILL.md`](.agents/skills/android-slim-bindings/SKILL.md)
 
 Creates and updates slim/native platform interop bindings for Android using the Native Library Interop (NLI) approach. Guides through Java/Kotlin wrapper creation, Gradle project configuration, Maven dependency resolution, and integration into .NET MAUI apps.
 
@@ -122,6 +124,52 @@ Creates and updates slim/native platform interop bindings for Android using the 
 - Java Dependency Verification support (.NET 9+)
 - Callback interface patterns for async operations
 - Comprehensive troubleshooting guide
+
+---
+
+### MAUI Preview Helper
+
+> **Location:** [`.agents/skills/maui-preview-helper/SKILL.md`](.agents/skills/maui-preview-helper/SKILL.md)
+
+Sets up and manages **.NET MAUI preview / dogfood** environments end-to-end on macOS, Windows, and
+Linux. Seven optional, composable capabilities — it does only what you ask.
+
+**Use this skill when you need to:**
+- Set up a machine to dogfood a preview/CI .NET SDK + MAUI workloads
+- Download Azure DevOps build artifacts (SDK installers, NuGet packages)
+- Build a workload rollback file from a `dotnet/maui` branch
+- Wire up `NuGet.config` for preview feeds or a local package source
+- Install prerelease VS Code VSIXes (C#, C# Dev Kit, .NET MAUI Dev Kit)
+- Toggle preview project properties (SourceGen XAML Hot Reload, Mono vs CoreCLR)
+- Look up which preview/RC release to target
+
+**Key Features:**
+- Agent-driven workflow with `pwsh` helpers for the deterministic parts
+  (release lookup, AzDO artifact resolution, rollback file construction)
+- Detects missing prerequisites and offers to install them
+- **Degrades gracefully for external users** — see below
+
+#### Access tiers
+
+Some data sources this skill can use are internal to Microsoft. The skill detects
+what you have access to and adapts rather than failing:
+
+| Source | Requires | Behavior without access |
+|---|---|---|
+| .NET Release Tracker | Microsoft tenant sign-in (`az`) | **Automatic fallback** to public release metadata |
+| `dnceng-public` builds, `dotnet{N}` / `dotnet-public` feeds | nothing | already public |
+| `devdiv` builds (MAUI Dev Kit VSIX) | Microsoft tenant + `az` token | Falls back to Marketplace `--pre-release`, or a `.vsix` you supply |
+| `darc` / Maestro (BAR) | Microsoft internal access | Falls back to public `dotnet/maui` `Rollback.in.json` + `Versions.props` |
+
+You can force the public path at any time with `-PublicOnly`, or by asking for
+"public release data only".
+
+**Prerequisites** (the skill can help install any of these):
+- **PowerShell 7+ (`pwsh`)** — required by the helper scripts
+- **.NET SDK (`dotnet`)** — workloads and building
+- **Azure CLI (`az`)** — optional; unlocks internal sources
+- **GitHub CLI (`gh`)** — optional; reading `dotnet/maui` version files
+- **`darc`** — optional; discovering MAUI dependency versions
 
 ## Documentation
 
@@ -147,16 +195,24 @@ Reference guides for .NET MAUI development tasks:
 
 ```
 maui-skillz/
-├── .claude/
+├── .agents/
 │   └── skills/                      # Copilot/Claude custom skills
 │       ├── maui-release-notes/
 │       │   └── SKILL.md             # Release notes generation skill
-│       ├── maui-workload-discovery/
+│       ├── dotnet-workload-info/
 │       │   └── SKILL.md             # Workload discovery skill
 │       ├── ios-slim-bindings/
 │       │   └── SKILL.md             # iOS slim bindings skill
-│       └── android-slim-bindings/
-│           └── SKILL.md             # Android slim bindings skill
+│       ├── android-slim-bindings/
+│       │   └── SKILL.md             # Android slim bindings skill
+│       ├── maui-preview-helper/     # Preview/dogfood environment setup
+│       │   ├── SKILL.md
+│       │   ├── references/          # Per-capability guidance
+│       │   └── scripts/             # pwsh helpers
+│       └── skill-reflect/           # Vendored — consent-first feedback
+├── hooks/                           # skill-reflect session hooks
+├── extensions/
+│   └── skill-reflect-auto/          # Copilot CLI friction-tracking extension
 ├── docs/                            # Reference documentation
 │   ├── android-bindings-guide.md    # Android binding tutorials
 │   ├── ios-bindings-guide.md        # iOS binding tutorials
@@ -164,14 +220,31 @@ maui-skillz/
 ├── release-notes/                   # Generated release notes output
 │   ├── maui-release-notes.md        # Release notes index
 │   └── maui-release-notes-*.md      # Dated release notes
+├── skill-reflect.config.json        # Feedback routing + privacy config
 └── README.md                        # This file
 ```
+
+## Feedback
+
+`maui-preview-helper` bundles [`skill-reflect`](.agents/skills/skill-reflect/) — a vendored copy of
+[`Redth/skills`](https://github.com/Redth/skills) — so you can send **privacy-safe, consent-first**
+feedback when a skill is confusing, stale, or broken.
+
+- It's **offered, never automatic.** After a session that hit friction, the agent may ask if you
+  want to capture feedback. It runs only on your explicit *yes*.
+- **Nothing leaves your machine** without a second review-and-approve step. You see exactly what
+  would be sent — with secrets scrubbed — before anything is filed.
+- Approved feedback lands as a structured issue in this repo.
+
+To trigger it yourself anytime: *"Run skill-reflect for maui-preview-helper."*
+
+Routing and privacy knobs live in [`skill-reflect.config.json`](skill-reflect.config.json).
 
 ## Contributing
 
 Contributions are welcome! Here's how you can help:
 
-1. **Add new skills** - Create a new folder under `.claude/skills/` with a `SKILL.md` file
+1. **Add new skills** - Create a new folder under `.agents/skills/` with a `SKILL.md` file
 2. **Improve documentation** - Enhance the guides in `docs/`
 3. **Report issues** - File bugs or suggest improvements via GitHub Issues
 4. **Share feedback** - Let us know how these skills work for your workflows

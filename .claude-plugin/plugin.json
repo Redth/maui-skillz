@@ -1,6 +1,6 @@
 {
   "name": "maui-skillz",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": ".NET MAUI development toolkit with specialized skills agents covering C#, XAML, MVVM, UI Testing, performance optimization, and cross-platform best practices.",
   "author": {
     "name": "redth",
@@ -11,7 +11,9 @@
     "./.agents/skills/maui-release-notes",
     "./.agents/skills/dotnet-workload-info",
     "./.agents/skills/android-slim-bindings",
-    "./.agents/skills/ios-slim-bindings"
+    "./.agents/skills/ios-slim-bindings",
+    "./.agents/skills/maui-preview-helper",
+    "./.agents/skills/skill-reflect"
   ],
   "agents": [
   ]
