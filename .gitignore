@@ -417,3 +417,6 @@ FodyWeavers.xsd
 *.msm
 *.msp
 .DS_Store
+
+# skill-reflect local artifacts
+.skill-feedback/

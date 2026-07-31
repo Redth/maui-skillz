@@ -1,0 +1,102 @@
+name: Skill feedback (skill-reflect)
+description: Privacy-safe field feedback about a skill, captured with skill-reflect.
+title: "[<skill>] Field feedback: <short summary>"
+labels: ["skill-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for improving the skills! This form is normally filed **by `skill-reflect`**
+        after a session that hit friction — and only after you pass **both** consent gates.
+        You can also fill it in by hand.
+
+        **Privacy:** keep everything PII-free. No names, no file paths, no secrets, no
+        verbatim transcript excerpts. Paraphrase values.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: Which skill is this about? (e.g. `maui-preview-helper`)
+      placeholder: maui-preview-helper
+    validations:
+      required: true
+  - type: input
+    id: source_repo
+    attributes:
+      label: Source repo
+      description: The skill's source repo, if known.
+      placeholder: Redth/maui-skillz
+    validations:
+      required: false
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - blocker (could not complete the task)
+        - major (significant friction / workaround needed)
+        - minor (papercut / small inefficiency)
+        - suggestion (nice-to-have improvement)
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: What kind of problem is this?
+      options:
+        - stale-guidance (docs/versions/commands out of date)
+        - missing-guidance (skill didn't cover this case)
+        - incorrect-guidance (skill told the agent the wrong thing)
+        - routing (skill triggered when it shouldn't, or didn't when it should)
+        - script-bug (a bundled script failed or misbehaved)
+        - unclear (guidance was ambiguous or hard to follow)
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Paraphrased summary — no PII, no raw values, no file paths.
+      placeholder: The skill advertised a flag that no longer exists; restore fell back to the released feed and 404'd.
+    validations:
+      required: true
+  - type: textarea
+    id: signal
+    attributes:
+      label: Signal / evidence
+      description: Paraphrased evidence of the friction (what you observed).
+      placeholder: The advertised flag errored; the agent retried 3× then hand-rolled the command.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-fix
+    attributes:
+      label: Proposed fix
+      description: A concrete change to the skill — what to add, correct, or clarify.
+      placeholder: Update download-builds.md to use the ci.dot.net/public fallback URL and drop the removed --released flag.
+    validations:
+      required: false
+  - type: textarea
+    id: proposed-eval
+    attributes:
+      label: Proposed eval (optional)
+      description: A portable and/or skill-creator eval entry that would exercise the fix.
+      render: json
+      placeholder: |
+        {
+          "id": "download-p6-fallback",
+          "prompt": "Install .NET 11 preview 6 SDK on macOS arm64",
+          "must_contain": ["ci.dot.net/public"],
+          "must_not_contain": ["--released"]
+        }
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: This report is free of names, file paths, secrets, and verbatim transcript excerpts; values are paraphrased.
+          required: true

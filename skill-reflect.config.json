@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "mode": "vendored",
+  "scope": {
+    "skills": [
+      "maui-preview-helper"
+    ],
+    "excludeSkills": [
+      "skill-reflect",
+      "skill-reflect-auto"
+    ]
+  },
+  "destination": {
+    "mode": "ask",
+    "repo": "Redth/maui-skillz",
+    "registryMapPath": null
+  },
+  "nudge": {
+    "enabled": true,
+    "frictionThreshold": 2,
+    "throttleHours": 12,
+    "neverForSkills": [],
+    "neverForRepos": []
+  },
+  "privacy": {
+    "extraScrubPatterns": [],
+    "redactionPreview": true,
+    "allowTranscriptExcerpts": false
+  },
+  "eval": {
+    "emitFormats": [
+      "skill-creator",
+      "portable"
+    ],
+    "evalsOutPath": ".skill-feedback/evals"
+  },
+  "artifactDir": ".skill-feedback"
+}
