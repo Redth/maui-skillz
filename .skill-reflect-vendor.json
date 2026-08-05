@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "upstreamVersion": "1.0.0",
+  "upstreamVersion": "1.3.0",
   "sourceRepo": "Redth/skills",
   "sourceRef": "main",
-  "vendoredAt": "2026-07-08T16:49:28Z",
+  "vendoredAt": "2026-08-05T14:37:27Z",
   "targets": {
     "skill": ".agents/skills/skill-reflect",
     "hooks": "hooks",
     "autoExtension": "extensions/skill-reflect-auto"
   },
-  "contentHash": "sha256:5c2e59b39e5128529d7837dfbc5c08ed2a6bcb5be3ad984fde56aef057e78fab",
+  "contentHash": "sha256:ea78e2edfe87239b4a7cc74d3b4ab347ae5aff20cbc2a25ecfeaf651f0515cb8",
   "scope": [
     "maui-preview-helper"
   ],
