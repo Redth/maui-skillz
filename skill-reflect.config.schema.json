@@ -21,7 +21,7 @@
           "type": "array",
           "items": { "type": "string" },
           "default": [],
-          "description": "Allowlist of skill names or globs to reflect on. Empty = all DISTRIBUTED skills."
+          "description": "Allowlist of skill names or globs for automatic observed-skill candidates. An empty list tracks all non-excluded candidates; core provenance resolution determines distribution. Explicit user requests may additionally scope a local/user-owned skill."
         },
         "excludeSkills": {
           "type": "array",
@@ -38,7 +38,7 @@
           "type": "string",
           "enum": ["local", "issue", "ask"],
           "default": "ask",
-          "description": "local = only write a Markdown artifact; issue = offer to file a GitHub issue after second consent; ask = decide per run."
+          "description": "local = artifact mode only; issue = permit an explicit remote-send flow; ask = decide from user intent per run. Analysis mode never writes or sends."
         },
         "repo": {
           "type": ["string", "null"],
@@ -63,6 +63,14 @@
         "neverForRepos": { "type": "array", "items": { "type": "string" }, "default": [] }
       }
     },
+    "diagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Opt-in, ephemeral diagnostic logging for the Copilot CLI auto-capture path. Diagnostics report lifecycle steps and value-free counts only; they never include tool arguments, results, paths, or session ids.",
+      "properties": {
+        "enabled": { "type": "boolean", "default": false }
+      }
+    },
     "privacy": {
       "type": "object",
       "additionalProperties": false,
@@ -71,13 +79,19 @@
           "type": "array",
           "items": { "type": "string" },
           "default": [],
-          "description": "Additional regexes to redact on top of the built-in deterministic scrub list."
+          "description": "Additional regexes to redact on top of the built-in deterministic scrub list (scrub.py --pattern; category 'custom')."
+        },
+        "redactTerms": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Literal confidential terms to redact deterministically as 'domain-term' (scrub.py --term): product/app/brand names, internal project names, or codewords that would reveal the domain or the specific app where friction occurred. Case-insensitive, matched on token boundaries. A backstop under the model's semantic domain-abstraction; it does not replace it."
         },
         "redactionPreview": {
           "type": "boolean",
           "const": true,
           "default": true,
-          "description": "Always true. The exact artifact is shown for review before anything is written or sent."
+          "description": "Always true. Local artifacts use a summary-first preview with full text available; remote sends show the exact scrubbed body."
         },
         "allowTranscriptExcerpts": {
           "type": "boolean",
@@ -94,9 +108,14 @@
         "emitFormats": {
           "type": "array",
           "items": { "type": "string", "enum": ["skill-creator", "portable"] },
-          "default": ["skill-creator", "portable"]
+          "default": ["skill-creator", "portable"],
+          "description": "Eval forms embedded in reports and available for separately authorized export."
         },
-        "evalsOutPath": { "type": "string", "default": ".skill-feedback/evals" }
+        "evalsOutPath": {
+          "type": "string",
+          "default": ".skill-feedback/evals",
+          "description": "Destination for separately requested and authorized eval exports. Report authorization alone does not write here."
+        }
       }
     },
     "artifactDir": { "type": "string", "default": ".skill-feedback" }
